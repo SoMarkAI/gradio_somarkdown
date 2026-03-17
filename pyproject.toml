@@ -13,7 +13,7 @@ description = "Python library for easily interacting with trained machine learni
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.8"
-authors = [{ name = "YOUR NAME", email = "YOUREMAIL@domain.com" }]
+authors = [{ name = "SoMarkAI", email = "SoMark@soulcode.cn" }]
 keywords = [
   "gradio-custom-component",
   "gradio-template-Markdown"
@@ -40,8 +40,8 @@ classifiers = [
 # This will make it easy for people to find your deployed demo or source code when they
 # encounter your project in the wild.
 
-# [project.urls]
-# repository = "your github repository"
+[project.urls]
+repository = "https://github.com/SoMarkAI/gradio_somarkdown"
 # space = "your space url"
 
 [project.optional-dependencies]

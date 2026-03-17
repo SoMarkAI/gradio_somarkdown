@@ -1,7 +1,7 @@
 ---
 tags: [gradio-custom-component, Markdown]
 title: gradio_somarkdown
-short_description: A custom Gradio component that renders Markdown with KaTeX math, SMILES chemical structures, mhchem equations, and syntax-highlighted code blocks.
+short_description: A custom Gradio component that renders SoMarkdown.
 colorFrom: blue
 colorTo: yellow
 sdk: gradio
