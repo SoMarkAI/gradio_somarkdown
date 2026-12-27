@@ -150,6 +150,29 @@
 		contentRoot.innerHTML = renderedHtml;
 	}
 
+	function findLinkTarget(hash: string): HTMLElement | null {
+		const id = hash.slice(1);
+		if (!id || !shadowRoot) return null;
+		let decodedId = id;
+		try {
+			decodedId = decodeURIComponent(id);
+		} catch {
+			// Not percent-encoded, use the id as written
+		}
+		return shadowRoot.getElementById(id) ?? shadowRoot.getElementById(decodedId);
+	}
+
+	// Browsers do not look inside a shadow root when following "#..." links,
+	// so table of contents links need to be scrolled to here.
+	function handleLinkClick(event: MouseEvent): void {
+		if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		const link = (event.target as Element).closest('a[href^="#"]');
+		const target = link && findLinkTarget(link.getAttribute("href") ?? "");
+		if (!target) return;
+		event.preventDefault();
+		target.scrollIntoView({ behavior: "smooth", block: "start" });
+	}
+
 	onMount(() => {
 		shadowRoot = host.attachShadow({ mode: "open" });
 		let observer: MutationObserver | null = null;
@@ -181,6 +204,7 @@
 			}
 		`;
 		contentRoot = document.createElement("div");
+		contentRoot.addEventListener("click", handleLinkClick);
 		shadowRoot.appendChild(style);
 		shadowRoot.appendChild(contentRoot);
 		renderShadowContent(latestHtml);
