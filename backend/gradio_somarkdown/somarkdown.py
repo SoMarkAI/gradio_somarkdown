@@ -71,7 +71,7 @@ class SoMarkDown(Component):
             katex: Configuration dict for KaTeX options (e.g. ``{"throwOnError": False}``).
                    ``trust`` and ``strict`` are always forced to ``True``/``False`` respectively.
             smiles: Configuration dict for SMILES (chemical structure) rendering options.
-            img_desc_enabled: If True, displays image descriptions below images.
+            img_desc_enabled: If True, displays image descriptions and the text recognized in images below the images.
             label: This parameter has no effect.
             every: Continously calls `value` to recalculate it if `value` is a function (has no effect otherwise). Can provide a Timer whose tick resets `value`, or a float that provides the regular interval for the reset Timer.
             inputs: Components that are used as inputs to calculate `value` if `value` is a function (has no effect otherwise). `value` is recalculated any time the inputs change.
