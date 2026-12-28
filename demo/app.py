@@ -1,7 +1,7 @@
 import gradio as gr
 from gradio_somarkdown import SoMarkDown
 
-# Example content from https://github.com/SoMarkAI/SoMarkDown/blob/main/example/example_data.js
+# Example content from https://github.com/SoMarkAI/SoMarkDownViewer/blob/main/docs/example.md
 EXAMPLE_MARKDOWN = r"""
 # SoMarkDown Demo
 
