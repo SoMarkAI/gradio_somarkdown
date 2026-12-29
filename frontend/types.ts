@@ -17,6 +17,7 @@ export interface MarkdownProps {
 	typographer: boolean;
 	katex: object;
 	smiles: object;
+	mermaid: object | boolean | null;
 	img_desc_enabled: boolean;
 }
 

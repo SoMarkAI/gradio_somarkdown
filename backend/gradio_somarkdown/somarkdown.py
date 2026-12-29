@@ -40,6 +40,7 @@ class SoMarkDown(Component):
         typographer: bool = True,
         katex: dict | None = None,
         smiles: dict | None = None,
+        mermaid: dict | bool | None = None,
         img_desc_enabled: bool = True,
         label: str | I18nData | None = None,
         every: Timer | float | None = None,
@@ -71,6 +72,8 @@ class SoMarkDown(Component):
             katex: Configuration dict for KaTeX options (e.g. ``{"throwOnError": False}``).
                    ``trust`` and ``strict`` are always forced to ``True``/``False`` respectively.
             smiles: Configuration dict for SMILES (chemical structure) rendering options.
+            mermaid: Configuration dict for Mermaid diagrams. ``theme`` is a Mermaid theme, or one for each mode (e.g. ``{"light": "default", "dark": "dark"}``).
+                     ``config`` takes any other Mermaid option (e.g. ``{"flowchart": {"curve": "basis"}}``). If False, diagrams are displayed as source code.
             img_desc_enabled: If True, displays image descriptions and the text recognized in images below the images.
             label: This parameter has no effect.
             every: Continously calls `value` to recalculate it if `value` is a function (has no effect otherwise). Can provide a Timer whose tick resets `value`, or a float that provides the regular interval for the reset Timer.
@@ -93,6 +96,7 @@ class SoMarkDown(Component):
         self.typographer = typographer
         self.katex = katex
         self.smiles = smiles
+        self.mermaid = mermaid
         self.img_desc_enabled = img_desc_enabled
         
         self.rtl = rtl

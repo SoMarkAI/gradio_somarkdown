@@ -2,6 +2,7 @@
 	import { onMount } from "svelte";
 	import SoMarkDown from "somarkdown/dist/somarkdown.js";
 	import somarkdownCssText from "somarkdown/dist/somarkdown.css?raw";
+	import { countUndrawnDiagrams, loadMermaid } from "./diagrams";
 	import highlightCssText from "../assets/vendor/highlight.js-11.9.0-default.min.css?raw";
 	import katexCssText from "../assets/vendor/katex-0.16.9.min.css?raw";
 	import katexMainRegularUrl from "../assets/vendor/fonts/KaTeX_Main-Regular-0.16.9.woff2?url";
@@ -18,6 +19,7 @@
 		typographer?: boolean;
 		katex?: object;
 		smiles?: object;
+		mermaid?: object | boolean | null;
 		img_desc_enabled?: boolean;
 		theme?: string;
 		elem_classes?: string[];
@@ -31,6 +33,7 @@
 		typographer = true,
 		katex = {},
 		smiles = {},
+		mermaid = null,
 		img_desc_enabled = true,
 		theme = "light",
 		elem_classes = [],
@@ -38,7 +41,7 @@
 		rtl = false
 	}: Props = $props();
 
-	let somarkdown: any;
+	let mermaidInstance: any = null;
 	let host: HTMLDivElement;
 	let shadowRoot: ShadowRoot | null = null;
 	let contentRoot: HTMLDivElement | null = null;
@@ -240,13 +243,32 @@
 				strict: false,
 				...katex
 			},
-			smiles
+			smiles,
+			mermaid: mermaid !== false && { ...(mermaid as object), instance: mermaidInstance }
 			// toc plugin is always loaded by SoMarkDown; it only renders when
 			// content contains a [[toc]] marker, so no explicit config is needed
 		};
-		somarkdown = new SoMarkDown(config);
-		const renderedHtml = somarkdown.render(value || "");
+		const source = value || "";
+		const renderedHtml = new SoMarkDown(config).render(source);
 		renderShadowContent(renderedHtml);
+
+		const undrawnCount = config.mermaid ? countUndrawnDiagrams(renderedHtml) : 0;
+		if (undrawnCount === 0) return;
+
+		// The text is shown first, diagrams that need something from Mermaid follow once it has loaded
+		let outdated = false;
+		(async () => {
+			mermaidInstance = await loadMermaid();
+			const html = await new SoMarkDown({
+				...config,
+				mermaid: { ...config.mermaid, instance: mermaidInstance }
+			}).renderAsync(source);
+			// The number stays the same while a diagram is still being written
+			if (!outdated && countUndrawnDiagrams(html) !== undrawnCount) renderShadowContent(html);
+		})().catch((error) => console.error("Failed to draw diagrams.", error));
+		return () => {
+			outdated = true;
+		};
 	});
 </script>
 

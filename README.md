@@ -10,9 +10,9 @@ app_file: space.py
 ---
 
 # `gradio_somarkdown`
-<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%200.2.0%20-%20orange">
+<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%200.3.0%20-%20orange">
 
-A custom Gradio component that replaces `gr.Markdown` with the [SoMarkDown](https://github.com/SoMarkAI/SoMarkDown) renderer — adding KaTeX math, SMILES chemical structures, mhchem chemical equations, syntax-highlighted code blocks, and Table of Contents generation.
+A custom Gradio component that replaces `gr.Markdown` with the [SoMarkDown](https://github.com/SoMarkAI/SoMarkDown) renderer — adding KaTeX math, SMILES chemical structures, mhchem chemical equations, Mermaid diagrams, syntax-highlighted code blocks, and Table of Contents generation.
 
 ## Installation
 
@@ -60,6 +60,7 @@ demo.launch()
 | `typographer` | `bool` | `True` | Enable smart quotes and language-neutral typographic replacements. |
 | `katex` | `dict \| None` | `None` | KaTeX options (e.g. `{"throwOnError": False}`). `trust` and `strict` are always forced to `True`/`False`. |
 | `smiles` | `dict \| None` | `None` | SMILES renderer options (e.g. `{"disableColors": False, "width": 150, "height": 150}`). |
+| `mermaid` | `dict \| bool \| None` | `None` | Mermaid diagram options (e.g. `{"theme": {"light": "default", "dark": "dark"}, "config": {"flowchart": {"curve": "basis"}}}`). `theme` can also be the name of one theme for both modes. `False` shows diagrams as source code. |
 | `img_desc_enabled` | `bool` | `True` | Show image descriptions and the text recognized in images below the images: `![description](url "recognized text")`. |
 | `rtl` | `bool` | `False` | Right-to-left text direction. |
 | `height` | `int \| str \| None` | `None` | Fixed height; content scrolls when it overflows. |

@@ -71,6 +71,7 @@
 			typographer={gradio.props.typographer}
 			katex={gradio.props.katex}
 			smiles={gradio.props.smiles}
+			mermaid={gradio.props.mermaid}
 			img_desc_enabled={gradio.props.img_desc_enabled}
 			elem_classes={gradio.shared.elem_classes}
 			visible={gradio.shared.visible}
