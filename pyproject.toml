@@ -52,3 +52,7 @@ artifacts = ["/backend/gradio_somarkdown/templates", "*.pyi"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["/backend/gradio_somarkdown"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"frontend/assets/vendor/handwriting-font/LICENSE-Kalam.txt" = "gradio_somarkdown/licenses/Kalam.txt"
+"frontend/assets/vendor/handwriting-font/LICENSE-SoMarkDown-Handwriting.txt" = "gradio_somarkdown/licenses/SoMarkDown-Handwriting.txt"

@@ -3,6 +3,8 @@
 	import SoMarkDown from "somarkdown/dist/somarkdown.js";
 	import somarkdownCssText from "somarkdown/dist/somarkdown.css?raw";
 	import { countUndrawnDiagrams, loadMermaid } from "./diagrams";
+	import { loadHandwritingFont } from "./handwriting-font";
+	import { addPageStyles } from "./page-styles";
 	import highlightCssText from "../assets/vendor/highlight.js-11.9.0-default.min.css?raw";
 	import katexCssText from "../assets/vendor/katex-0.16.9.min.css?raw";
 	import katexMainRegularUrl from "../assets/vendor/fonts/KaTeX_Main-Regular-0.16.9.woff2?url";
@@ -151,6 +153,7 @@
 		contentRoot.className = `somarkdown-container ${themeClass}`;
 		contentRoot.setAttribute("dir", direction);
 		contentRoot.innerHTML = renderedHtml;
+		loadHandwritingFont(contentRoot);
 	}
 
 	function findLinkTarget(hash: string): HTMLElement | null {
@@ -178,6 +181,7 @@
 
 	onMount(() => {
 		shadowRoot = host.attachShadow({ mode: "open" });
+		addPageStyles();
 		let observer: MutationObserver | null = null;
 		const style = document.createElement("style");
 		style.textContent = `
