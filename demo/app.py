@@ -101,6 +101,12 @@ $$ E = mc^2 $$
 
 Inline: $e^{i\pi} + 1 = 0$
 
+The number of an equation is written after it, with or without a dotted line in between.
+
+$$ \int_a^b f(x)\,dx = F(b) - F(a) $$(1)
+
+$$ \sum_{k=1}^{n} k = \frac{n(n+1)}{2} $$......(2)
+
 ## Chemical Structure
 $$ \smiles{CC(=O)Oc1ccccc1C(=O)O} $$
 
@@ -191,6 +197,12 @@ Start numbering with offset:
 57. foo
 1. bar
 
+Numbers are shown the way they were written, even when some are left out:
+
+1) First question
+2) Second question
+5) Fifth question
+
 # h1 Heading
 ## h2 Heading
 ### h3 Heading
@@ -205,6 +217,12 @@ ___
 ---
 
 ***
+
+## Blanks to fill in
+
+Five underscores are a blank: the capital of France is _____, and the largest city of Japan is _____.
+
+<table><tr><td>Name</td><td>\_____</td><td>Date</td><td>\_____</td></tr></table>
 
 ## Typographic replacements
 
@@ -229,6 +247,48 @@ __This is bold text__
 _This is italic text_
 
 ~~Strikethrough~~
+
+<u>One line</u>, <u><u>two lines</u></u>, <u><u><u>three lines</u></u></u>, and a second line <u>for a <u>part</u> of the text</u>
+
+==Highlighted text==
+
+## Handwriting and corrections
+
+Text that was written by hand is shown in handwriting: Name <u><hw>Li Ming 李明</hw></u>, score <hw>$\frac{95}{100}$</hw>
+
+Crossed out text is followed by its correction: The meeting starts at <s>nine</s> <hw>ten</hw> o'clock.
+
+Some text cannot be read: The temperature is <unclear></unclear> °C.
+
+<hw>$$ v = \frac{s}{t} $$</hw>(3)
+
+## Checkboxes
+
+- [x] Read the instructions
+- [ ] Sign the form
+
+They can be anywhere in a text: Is this your first visit? [x] Yes [ ] No
+
+## Image placeholders
+
+An image without an address stands for a picture in the original document. It can be part of a text, such as "press the <img> button", or stand on its own:
+
+<img>
+
+## Stamps and footnotes
+
+<stamp>Example Company
+Contract Seal</stamp>
+
+<table>
+<tr><td>Approved</td><td>[x] Yes [ ] No</td></tr>
+<tr><td>Signature</td><td><hw>Li Ming</hw></td></tr>
+<tr><td>Seal</td><td><stamp>Example Company<br>Contract Seal</stamp></td></tr>
+</table>
+
+The number of a footnote is written as superscript.^1^
+
+<footnote>1 The footnote itself can contain **Markdown**.</footnote>
 """.strip()
 
 
