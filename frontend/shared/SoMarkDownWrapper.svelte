@@ -30,7 +30,7 @@
 	let {
 		value = "",
 		linkify = true,
-		typographer = true,
+		typographer = false,
 		katex = {},
 		smiles = {},
 		mermaid = null,

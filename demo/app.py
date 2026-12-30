@@ -291,7 +291,7 @@ with gr.Blocks(css=CSS) as demo:
             gr.Markdown("**General**")
             with gr.Row():
                 linkify = gr.Checkbox(label="linkify", value=True)
-                typographer = gr.Checkbox(label="typographer", value=True)
+                typographer = gr.Checkbox(label="typographer", value=False)
                 img_desc_enabled = gr.Checkbox(label="img_desc_enabled", value=True)
 
             gr.Markdown("**SMILES**")

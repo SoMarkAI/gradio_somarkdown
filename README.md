@@ -57,7 +57,7 @@ demo.launch()
 |:-----|:-----|:--------|:------------|
 | `value` | `str \| Callable \| None` | `None` | SoMarkdown content to render. Accepts a callable for dynamic values. |
 | `linkify` | `bool` | `True` | Auto-convert URL-like text to links. |
-| `typographer` | `bool` | `True` | Enable smart quotes and language-neutral typographic replacements. |
+| `typographer` | `bool` | `False` | Enable smart quotes and language-neutral typographic replacements. |
 | `katex` | `dict \| None` | `None` | KaTeX options (e.g. `{"throwOnError": False}`). `trust` and `strict` are always forced to `True`/`False`. |
 | `smiles` | `dict \| None` | `None` | SMILES renderer options (e.g. `{"disableColors": False, "width": 150, "height": 150}`). |
 | `mermaid` | `dict \| bool \| None` | `None` | Mermaid diagram options (e.g. `{"theme": {"light": "default", "dark": "dark"}, "config": {"flowchart": {"curve": "basis"}}}`). `theme` can also be the name of one theme for both modes. `False` shows diagrams as source code. |

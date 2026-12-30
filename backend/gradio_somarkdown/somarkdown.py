@@ -37,7 +37,7 @@ class SoMarkDown(Component):
         value: str | I18nData | Callable | None = None,
         *,
         linkify: bool = True,
-        typographer: bool = True,
+        typographer: bool = False,
         katex: dict | None = None,
         smiles: dict | None = None,
         mermaid: dict | bool | None = None,
