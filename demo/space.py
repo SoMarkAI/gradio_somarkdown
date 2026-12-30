@@ -21,7 +21,7 @@ with gr.Blocks(
 # `gradio_somarkdown`
 
 <div style="display: flex; gap: 7px;">
-<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%200.3.0%20-%20orange">  
+<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%201.0.0%20-%20orange">  
 </div>
 
 Python library for easily interacting with trained machine learning models
