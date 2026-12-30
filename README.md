@@ -16,13 +16,7 @@ A custom Gradio component that replaces `gr.Markdown` with the [SoMarkDown](http
 
 ## News
 
-### 🎉 2026-12-31: gradio_somarkdown 1.0.0 is released
-
-The component now includes [SoMarkDown 2.0.0](https://github.com/SoMarkAI/SoMarkDown/releases/tag/v2.0.0) and shows scanned documents, exams and forms the way they look on the page: handwriting, corrections, checkboxes, blanks to fill in, stamps, footnotes, equation numbers and image placeholders. Handwriting fonts are included, so there is nothing else to install.
-
-![The new syntax and what it looks like](https://raw.githubusercontent.com/SoMarkAI/SoMarkDown/v2.0.0/docs/assets/v2-syntax.png)
-
-`typographer` is now `False` by default. Read the [release notes](https://github.com/SoMarkAI/gradio_somarkdown/releases/tag/v1.0.0) before you upgrade.
+**🎉 2026-12-31: [gradio_somarkdown 1.0.0](https://github.com/SoMarkAI/gradio_somarkdown/releases/tag/v1.0.0) is released.** It includes [SoMarkDown 2.0.0](https://github.com/SoMarkAI/SoMarkDown/releases/tag/v2.0.0) and shows handwriting, corrections, checkboxes, stamps, footnotes and more. `typographer` is now `False` by default.
 
 ## Installation
 
