@@ -28,7 +28,7 @@
     "@gradio/statustracker": "0.12.5",
     "@gradio/utils": "0.12.0",
     "mermaid": "^13.0.0",
-    "somarkdown": "^2.0.0",
+    "somarkdown": "^2.1.0",
     "svelte": "^5.48.0"
   },
   "devDependencies": {

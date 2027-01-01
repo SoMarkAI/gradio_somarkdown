@@ -220,7 +220,15 @@ ___
 
 ## Blanks to fill in
 
-Five underscores are a blank: the capital of France is _____, and the largest city of Japan is _____.
+A place to fill in stands in a tag, with or without an answer: the capital of France is <blank></blank>, and the capital of Japan is <blank><hw>Tokyo</hw></blank>.
+
+Brackets are written around it, and then there is no line: Which one is a mammal? (<blank><hw>B</hw></blank>) [<blank></blank>](2 points)
+
+It can have other shapes: 3 <blank shape="circle"><hw><</hw></blank> 5, 3 <blank shape="box"></blank> 5 = 8, <blank shape="grid"><hw>春天</hw></blank>. In a formula it is a command: $\frac{\blank{6}}{10} = \frac{(\blank{})}{5}$
+
+<table><tr><td>Name</td><td><blank><hw>Li Ming</hw></blank></td><td>Date</td><td><blank></blank></td></tr></table>
+
+Five underscores are a blank as well: the largest city of Japan is _____.
 
 <table><tr><td>Name</td><td>\_____</td><td>Date</td><td>\_____</td></tr></table>
 
@@ -250,13 +258,19 @@ _This is italic text_
 
 <u>One line</u>, <u><u>two lines</u></u>, <u><u><u>three lines</u></u></u>, and a second line <u>for a <u>part</u> of the text</u>
 
+<u shape="wavy">Wavy</u>, <u shape="dashed">dashed</u> and <u shape="dotted">dotted</u> lines, also below formulas: <u shape="wavy">the speed is $v = \frac{s}{t}$</u>
+
+A <u shape="emphasis">dot</u>, <u shape="emphasis-circle">circle</u> or <u shape="emphasis-triangle">triangle</u> below every character, and a <u shape="circle">circle</u> or <u shape="box">box</u> around a text
+
+Several of them together: <u shape="wavy">a wavy line <u>and a normal one</u></u>, <u>a line with <u shape="emphasis">dots</u></u>, <u shape="box">a box with <u>a line</u></u>
+
 ==Highlighted text==
 
 Superscript x^2^ or x<sup>2</sup>, subscript H~2~O or H<sub>2</sub>O
 
 ## Handwriting and corrections
 
-Text that was written by hand is shown in handwriting: Name <u><hw>Li Ming 李明</hw></u>, score <hw>$\frac{95}{100}$</hw>
+Text that was written by hand is shown in handwriting: Name <blank><hw>Li Ming 李明</hw></blank>, score <hw>$\frac{95}{100}$</hw>
 
 Crossed out text is followed by its correction: The meeting starts at <s>nine</s> <hw>ten</hw> o'clock.
 

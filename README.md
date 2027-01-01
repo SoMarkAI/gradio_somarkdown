@@ -10,7 +10,7 @@ app_file: space.py
 ---
 
 # `gradio_somarkdown`
-<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%201.0.0%20-%20orange">
+<img alt="Static Badge" src="https://img.shields.io/badge/version%20-%201.1.0%20-%20orange">
 
 A custom Gradio component that replaces `gr.Markdown` with the [SoMarkDown](https://github.com/SoMarkAI/SoMarkDown) renderer — adding KaTeX math, SMILES chemical structures, mhchem chemical equations, Mermaid diagrams, syntax-highlighted code blocks, and Table of Contents generation.
 
